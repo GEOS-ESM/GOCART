@@ -9,8 +9,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
+### Added
+
+- Added agent-oriented architecture documentation (`AGENTS.md`, `docs/ARCHITECTURE.md`, `docs/decisions.md`, `ESMF/GOCART2G_GridComp/ARCHITECTURE.md`)
+- Added support for the symbolic MAMnet implementation in GEOS, including export of MAMnet-predicted aerosol mode number concentrations for accumulation, Aitken, dust, sea salt, and primary carbonaceous modes.
+- Diagnostics for the vertical profile of fine mode (PM1) dust and sea salt
+- setZeroKlid for non-radiatively active tracers in Run0
+
 ### Changed
 
+- Introduce new function to add fields to callback state and reference field when retrieving by long
+  name, attribute logic was unnecessary
 - Changed the Process_Library GOCART_MieMod and MieQuery files to handle dimension
   reordered aerosol optical property LUTs.
 - Changed pointer in XX2G_instance rc files to v2.x.x aerosol optical property
@@ -20,6 +29,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - NOTE: This means users needing RRTMG bands will need to update at run time. See https://github.com/GEOS-ESM/GEOSgcm_App/pull/878 for changes needed at run-time for GEOSgcm
 - fraction of PM2.5 bin calculation to use radius from optics file instead of RC file
 - Application of the Maring correction to only bins 4 and 5 for dust
+- Update components: ESMA_env v5.26.0, ESMA_cmake v4.51.0, GMAO_Shared v3.0.3
+- CI: removed standalone GOCART builds (GitHub Actions and CircleCI, including the GEOS-like and UFS-like variants), keeping the GEOSgcm builds; added `workflow_dispatch` trigger and a spack refs note to the GitHub Actions workflow
 
 ### Fixed
 
@@ -36,6 +47,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - diagnostics for PM2.5 using an aerodynamic diameter and RH=35%
 - diagnostics for fine mode vertical profile of mixing rations for dust and sea salt
 - ability to use rUp and rLow from optics files through Mie Query
+## [v2.6.8] - 2026-10-01
+
+### Fixed
+
+- Restore L72 `fwet` value for dust to 0.8 `DU2G_instance_DU.rc`. The 1.0 values were for
+  L181 and were mistakenly applied to L72. `gcm_setup` will select the L72 values when
+  a 72-level experiment is created. This is non-zero-diff for L72 runs, but zero-diff for non-L72 runs.
+
+## [v2.6.7] - 2026-09-30
+
+### Changed
+
+- Introduce new function to add fields to callback state and reference field when retrieving by long name, attribute logic was unneccessary
+- Update `components.yaml` to match that of GEOSgcm `main` as of 2026-09-30
+  - ESMA_env v5.25.2
+  - ESMA_cmake v4.49.1
+  - ecbuild geos/v3.15.2
+  - GMAO_Shared v3.0.2
+  - MAPL v2.71.0
+- Update CI to latest workflows and add `ifx`
 
 ## [v2.6.6] - 2026-08-26
 
