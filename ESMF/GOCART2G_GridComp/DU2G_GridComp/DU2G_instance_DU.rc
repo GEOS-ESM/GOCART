@@ -2,14 +2,16 @@
 # Resource file Dust parameters.
 #
 
-aerosol_radBands_optics_file:      ExtData/chemistry/AerosolOptics/v2.x.x/x/opticsBands_DU.v2.1.0.RRTMGP.nc4
-aerosol_monochromatic_optics_file: ExtData/chemistry/AerosolOptics/v2.x.x/x/optics_DU.v2.1.0.nc4
+aerosol_radBands_optics_file:      ExtData/chemistry/AerosolOptics/v2.x.x/x/opticsBands_DU.v2.2.1.RRTMGP.nc4
+aerosol_monochromatic_optics_file: ExtData/chemistry/AerosolOptics/v2.x.x/x/optics_DU.v2.2.1.nc4
 
 particle_radius_microns: 0.73 1.4 2.4 4.5 8.0
 
 radius_lower: 0.1 1.0 1.8 3.0 6.0
 
 radius_upper: 1.0 1.8 3.0 6.0 10.0
+
+shape_factor: 1.4
 
 # units [kg/m-3]
 particle_density: 2500. 2650. 2650. 2650. 2650.
