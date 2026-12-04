@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- NI2G: use local (not global) cell counts to size `xhno3`, avoiding a global-sized allocation on every rank (backport of the NI2G part of #225)
+
 ### Changed
 
 - Long names for carbon diagnostics to use BC, OC, and BR instead of CA.*
