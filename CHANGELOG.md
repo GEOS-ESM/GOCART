@@ -15,7 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added support for the symbolic MAMnet implementation in GEOS, including export of MAMnet-predicted aerosol mode number concentrations for accumulation, Aitken, dust, sea salt, and primary carbonaceous modes.
 - Diagnostics for the vertical profile of fine mode (PM1) dust and sea salt
 - setZeroKlid for non-radiatively active tracers in Run0
-
+- Access to new variables in optics files through MieMod
 ### Changed
 
 - Introduce new function to add fields to callback state and reference field when retrieving by long
@@ -29,7 +29,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - NOTE: This means users needing RRTMG bands will need to update at run time. See https://github.com/GEOS-ESM/GEOSgcm_App/pull/878 for changes needed at run-time for GEOSgcm
 - Update components: ESMA_env v5.26.0, ESMA_cmake v4.51.0, GMAO_Shared v3.0.3
 - CI: removed standalone GOCART builds (GitHub Actions and CircleCI, including the GEOS-like and UFS-like variants), keeping the GEOSgcm builds; added `workflow_dispatch` trigger and a spack refs note to the GitHub Actions workflow
-
+- Uptick version for optics files for all species to v2.2.1
+- Scaling factor for biomass burning emissions based on a comparison to VIIRS NNR from a one year replay
 ### Fixed
 
 - Fixed ifx compilation errors in legacy GOCART GridComps (Ops emissions path):
