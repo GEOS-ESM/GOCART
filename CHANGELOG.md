@@ -29,7 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - NOTE: This means users needing RRTMG bands will need to update at run time. See https://github.com/GEOS-ESM/GEOSgcm_App/pull/878 for changes needed at run-time for GEOSgcm
 - Update components: ESMA_env v5.26.0, ESMA_cmake v4.51.0, GMAO_Shared v3.0.3
 - CI: removed standalone GOCART builds (GitHub Actions and CircleCI, including the GEOS-like and UFS-like variants), keeping the GEOSgcm builds; added `workflow_dispatch` trigger and a spack refs note to the GitHub Actions workflow
-
+- Changed Maring correction to only apply to bins with a radius larger than 3.65 microns
 ### Fixed
 
 - Fixed ifx compilation errors in legacy GOCART GridComps (Ops emissions path):
