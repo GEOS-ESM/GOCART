@@ -2030,7 +2030,7 @@ end function DarmenovaDragPartition
 
          if (dt_cfl >= cdt) then
             ! no need for time sub-splitting
-            nSubSteps = 0
+            nSubSteps = 1
             dt = cdt
          else
             nSubSteps = max(1, ceiling(cdt / dt_cfl))

@@ -38,7 +38,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Initialize `eCO_bioburn_` to `0.0` to prevent use of uninitialized data when `diurnal_bb` is false
   - Guard `DEALLOCATE` of `ier` with an `ALLOCATED` check
   - Add local `ios` variable in `CO_Emission` to prevent host-association aliasing under optimization
-
+- nSubSteps set to 1 for UFS Settling Solver
 ## [v2.6.8] - 2026-10-01
 
 ### Fixed
