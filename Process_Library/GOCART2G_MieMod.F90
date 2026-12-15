@@ -55,6 +55,8 @@ module GOCART2G_MieMod
       real, pointer  :: wavelengths(:) => Null()  ! (c) wavelengths [m]
       real, pointer  :: rh(:) => Null()           ! (r) RH values   [fraction]
       real, pointer  :: reff(:,:) => Null()       ! (r,b) effective radius [m]
+      real, pointer  :: rUp(:,:) => Null()        ! (r,b) radius upper bound [m]
+      real, pointer  :: rLow(:,:) => Null()       ! (r,b) radius lower bound [m]
       real, pointer  :: bext(:,:,:) => Null()     ! (r,c,b) bext values [m2 kg-1]
       real, pointer  :: bsca(:,:,:) => Null()     ! (r,c,b) bsca values [m2 kg-1]
       real, pointer  :: bbck(:,:,:) => Null()     ! (r,c,b) bbck values [m2 kg-1]
@@ -68,6 +70,9 @@ module GOCART2G_MieMod
       real, pointer  :: rhod(:,:) => Null()       ! (r,b) dry particle density [kg m-3]
       real, pointer  :: vol(:,:) => Null()        ! (r,b) wet particle volume [m3 kg-1]
       real, pointer  :: area(:,:) => Null()       ! (r,b) wet particle cross section [m2 kg-1]
+      real, pointer  :: fmass1(:,:) => Null()     ! (r,b) fraction of bin mass < 1 um diameter
+      real, pointer  :: fmass25(:,:) => Null()    ! (r,b) fraction of bin mass < 2.5 um diameter
+      real, pointer  :: fmass10(:,:) => Null()    ! (r,b) fraction of bin mass < 10 um diameter
       real, pointer  :: refr(:,:,:) => Null()     ! (r,c,b) real part of refractive index
       real, pointer  :: refi(:,:,:) => Null()     ! (r,c,b) imaginary part of refractive index
 
@@ -145,6 +150,9 @@ CONTAINS
      integer :: nch_table, nrh_table, nbin_table, nmom_table, nPol_table
 
      real, allocatable ::   channels_table(:),    rh_table(:), reff_table(:,:),    &
+                            rUp_table(:,:),       rLow_table(:,:),                 &  
+                            fmass1_table(:,:),    fmass25_table(:,:),              &
+                            fmass10_table(:,:),                                    &
                             bext_table(:,:,:),    bsca_table(:,:,:),               &
                             bbck_table(:,:,:),    g_table(:,:,:),                  &
                             pmom_table(:,:,:,:,:),pback_table(:,:,:,:),            &
@@ -228,6 +236,11 @@ CONTAINS
       allocate(channels_table(nch_table), __NF_STAT__)
       allocate(rh_table(nrh_table), __NF_STAT__)
       allocate(reff_table(nrh_table,nbin_table), __NF_STAT__)
+      allocate(rUp_table(nrh_table,nbin_table), __NF_STAT__)
+      allocate(rLow_table(nrh_table,nbin_table), __NF_STAT__)
+      allocate(fmass1_table(nrh_table,nbin_table), __NF_STAT__)
+      allocate(fmass25_table(nrh_table,nbin_table), __NF_STAT__)
+      allocate(fmass10_table(nrh_table,nbin_table), __NF_STAT__)
       allocate(bext_table(nrh_table,nch_table,nbin_table), __NF_STAT__)
       allocate(bsca_table(nrh_table,nch_table,nbin_table), __NF_STAT__)
       allocate(bbck_table(nrh_table,nch_table,nbin_table),  __NF_STAT__)
@@ -336,6 +349,46 @@ CONTAINS
         NF_VERIFY_(nf90_get_var(ncid,ivarid,area_table))
       endif
 
+!     rUp
+      rc = nf90_inq_varid(ncid,'rUp',ivarid)
+      if(rc .ne. NF90_NOERR) then   ! not in table, fill in dummy variable
+        rUp_table = reff_table
+      else
+        NF_VERIFY_(nf90_get_var(ncid,ivarid,rUp_table))
+      endif    
+        
+      !     rLow
+      rc = nf90_inq_varid(ncid,'rLow',ivarid)
+      if(rc .ne. NF90_NOERR) then   ! not in table, fill in dummy variable
+        rLow_table = reff_table
+      else
+        NF_VERIFY_(nf90_get_var(ncid,ivarid,rLow_table))
+      endif 
+
+      !     fmass1
+      rc = nf90_inq_varid(ncid,'fmass1',ivarid)
+      if(rc .ne. NF90_NOERR) then   ! not in table, fill in dummy variable
+        fmass1_table = fmass1_table
+      else
+        NF_VERIFY_(nf90_get_var(ncid,ivarid,fmass1_table))
+      endif 
+      
+      !     fmass25
+      rc = nf90_inq_varid(ncid,'fmass25',ivarid)
+      if(rc .ne. NF90_NOERR) then   ! not in table, fill in dummy variable
+        fmass25_table = fmass25_table
+      else
+        NF_VERIFY_(nf90_get_var(ncid,ivarid,fmass25_table))
+      endif       
+      
+      !     fmass10
+      rc = nf90_inq_varid(ncid,'fmass10',ivarid)
+      if(rc .ne. NF90_NOERR) then   ! not in table, fill in dummy variable
+        fmass10_table = fmass10_table
+      else
+        NF_VERIFY_(nf90_get_var(ncid,ivarid,fmass10_table))
+      endif 
+
 !     Close the table file
 !     -------------------------------------
       NF_VERIFY_(nf90_close(ncid))
@@ -351,6 +404,11 @@ CONTAINS
 
       allocate (this%rh(this%nrh), __NF_STAT__)
       allocate (this%reff(this%nrh,this%nbin), __NF_STAT__)
+      allocate (this%rUp(this%nrh,this%nbin), __NF_STAT__)
+      allocate (this%rLow(this%nrh,this%nbin), __NF_STAT__)
+      allocate (this%fmass1(this%nrh,this%nbin), __NF_STAT__)
+      allocate (this%fmass25(this%nrh,this%nbin), __NF_STAT__)
+      allocate (this%fmass10(this%nrh,this%nbin), __NF_STAT__)
       allocate (this%bext(this%nrh,this%nch,this%nbin), __NF_STAT__)
       allocate (this%bsca(this%nrh,this%nch,this%nbin), __NF_STAT__)
       allocate (this%bbck(this%nrh,this%nch,this%nbin), __NF_STAT__)
@@ -375,6 +433,21 @@ CONTAINS
 
 !     Insert rEff (moist effective radius)
       this%reff = reff_table
+
+!     Insert rUp
+      this%rUp = rUp_table
+            
+!     Insert rLow
+      this%rLow = rLow_table      
+      
+!     Insert fmass1
+      this%fmass1 = fmass1_table    
+      
+!     Insert fmass25
+      this%fmass25 = fmass25_table 
+      
+!     Insert fmass10
+      this%fmass10 = fmass10_table                
 
 !     Insert growth factor
       this%gf = gf_table

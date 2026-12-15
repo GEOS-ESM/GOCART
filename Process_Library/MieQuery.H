@@ -28,8 +28,8 @@
 !
 
  subroutine SUBCHANNEL_ ( this, channel , bin, q_mass, rh,   &
-                   tau, ssa, gasym, bext, bsca, bbck,   &
-                   reff, pmom, p11, p22, gf, rhop, rhod, &
+                   tau, ssa, gasym, bext, bsca, bbck, fmass1, fmass25, fmass10,  &
+                   reff, rUp, rLow, pmom, p11, p22, gf, rhop, rhod, &
                    vol, area, refr, refi, rc )
 
 ! !INPUT PARAMETERS:
@@ -49,6 +49,11 @@
      real,    optional,      intent(out) :: bsca   (__DIMS__)      ! mass scattering efficiency [m2 (kg dry mass)-1]
      real,    optional,      intent(out) :: bbck   (__DIMS__)      ! mass backscatter efficiency [m2 (kg dry mass)-1]
      real,    optional,      intent(out) :: reff   (__DIMS__)      ! effective radius (micron)
+     real,    optional,      intent(out) :: rLow   (__DIMS__)      ! radius lower bound (micron)
+     real,    optional,      intent(out) :: rUp   (__DIMS__)       ! radius upper bound (micron)          
+     real,    optional,      intent(out) :: fmass1   (__DIMS__)    ! fraction of bin mass < 1 um diameter
+     real,    optional,      intent(out) :: fmass25   (__DIMS__)   ! fraction of bin mass < 2.5 um diameter
+     real,    optional,      intent(out) :: fmass10   (__DIMS__)   ! fraction of bin mass < 10 um diameter 
      real,    optional,      intent(out) :: pmom   (:,:,__DIMS__)  ! moments of phase function 
      real,    optional,      intent(out) :: p11    (__DIMS__)      ! P11 phase function at backscatter
      real,    optional,      intent(out) :: p22    (__DIMS__)      ! P22 phase function at backscatter
@@ -118,6 +123,26 @@
        rEff = __RHINTERP2__(this%rEff, irh, arh, bin, rEff)
      endif
 
+     if(present(rUp)) then
+       rUp = __RHINTERP2__(this%rUp, irh, arh, bin, rUp)
+     endif     
+
+     if(present(rLow)) then
+       rLow = __RHINTERP2__(this%rLow, irh, arh, bin, rLow)
+     endif     
+     
+     if(present(fmass1)) then
+       fmass1 = __RHINTERP2__(this%fmass1, irh, arh, bin, fmass1)
+     endif    
+     
+     if(present(fmass25)) then
+       fmass25 = __RHINTERP2__(this%fmass25, irh, arh, bin, fmass25)
+     endif
+
+     if(present(fmass10)) then
+       fmass10 = __RHINTERP2__(this%fmass10, irh, arh, bin, fmass10)
+     endif
+
      if(present(rhop)) then
        rhop = __RHINTERP2__(this%rhop, irh, arh, bin, rhop)
      endif
@@ -184,8 +209,8 @@
 !
 
  subroutine SUBWAVELENGTH_ ( this, wavelength, bin, q_mass, rh,   &
-                   tau, ssa, gasym, bext, bsca, bbck,   &
-                   reff, pmom, p11, p22, gf, rhop, rhod, &
+                   tau, ssa, gasym, bext, bsca, bbck, fmass1, fass25, fmass10  &
+                   reff, rUp, rLow, pmom, p11, p22, gf, rhop, rhod, &
                    vol, area, refr, refi, rc )
 
 ! !INPUT PARAMETERS:
@@ -205,6 +230,11 @@
      real,    optional,      intent(out) :: bsca   (__DIMS__)      ! mass scattering efficiency [m2 (kg dry mass)-1]
      real,    optional,      intent(out) :: bbck   (__DIMS__)      ! mass backscatter efficiency [m2 (kg dry mass)-1]
      real,    optional,      intent(out) :: reff   (__DIMS__)      ! effective radius (micron)
+     real,    optional,      intent(out) :: rUp   (__DIMS__)       ! radius upper bound (micron)
+     real,    optional,      intent(out) :: rLow   (__DIMS__)      ! radius lower bound (micron)          
+     real,    optional,      intent(out) :: fmass1  (__DIMS__)     ! fraction of bin mass < 1 um diameter
+     real,    optional,      intent(out) :: fmass25  (__DIMS__)    ! fraction of bin mass < 25 um diameter
+     real,    optional,      intent(out) :: fmass10  (__DIMS__)    ! fraction of bin mass < 10 um diameter
      real,    optional,      intent(out) :: pmom   (:,:,__DIMS__)  ! moments of phase function
      real,    optional,      intent(out) :: p11    (__DIMS__)      ! P11 phase function at backscatter
      real,    optional,      intent(out) :: p22    (__DIMS__)      ! P22 phase function at backscatter
@@ -247,8 +277,8 @@
     endif
 
     call this%Query(channel, bin, q_mass, rh,                   &
-                   tau, ssa, gasym, bext, bsca, bbck,           &
-                   reff, pmom, p11, p22, gf, rhop, rhod, &
+                   tau, ssa, gasym, bext, bsca, bbck, fmass1, fmass25, fmass10,    &
+                   reff, rUp, rLow, pmom, p11, p22, gf, rhop, rhod, &
                    vol, area, refr, refi, rc )
 
  end subroutine SUBWAVELENGTH_
