@@ -209,7 +209,7 @@
 !
 
  subroutine SUBWAVELENGTH_ ( this, wavelength, bin, q_mass, rh,   &
-                   tau, ssa, gasym, bext, bsca, bbck, fmass1, fass25, fmass10  &
+                   tau, ssa, gasym, bext, bsca, bbck, fmass1, fmass25, fmass10,  &
                    reff, rUp, rLow, pmom, p11, p22, gf, rhop, rhod, &
                    vol, area, refr, refi, rc )
 
