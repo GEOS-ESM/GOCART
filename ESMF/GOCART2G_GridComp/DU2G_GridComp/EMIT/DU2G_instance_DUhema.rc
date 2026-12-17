@@ -14,19 +14,16 @@ radius_upper: 1.0 1.8 3.0 6.0 10.0
 # units [kg/m-3]
 particle_density: 2500. 2650. 2650. 2650. 2650.
 
-# Input emission pointer names
-du_src: DU_SRChema
-
 # Ginoux emission scheme
 # -----------------------
 emission_scheme: ginoux
-#Ch_DU:  0.20 0.15 0.10 0.09 0.080 0.070 # L181 values for (a,b,c,d,e,f)
-Ch_DU: 0.30 0.30 0.11 0.11 0.110 0.088 # L072 values for (a,b,c,d,e,f)
+Ch_DU:  0.20 0.15 0.10 0.09 0.080 0.070 # L181 values for (a,b,c,d,e,f)
+#Ch_DU: 0.30 0.30 0.11 0.11 0.110 0.088 # L072 values for (a,b,c,d,e,f)
 
 # source_fraction: 0.0435465   0.106903   0.220117   0.484606   0.144828
 source_fraction: 0.1 0.25 0.25 0.25 0.25
 
-# dkim6, Mineralogy fclay and fsilt (BTF)
+# dkim6, Mineralogy fclay and fsilt
 fclay: 1.0 0.732 0.505 0.387 0.342
 fsilt: 0.0 0.268 0.495 0.613 0.658
 
@@ -55,7 +52,8 @@ wet_removal_scheme: gocart ! default value
 fscav: 0.2  0.2  0.2  0.2  0.2
 
 # Large scale rainout efficiency per bin for wet_removal_scheme == gocart
-fwet: 1.0 1.0 1.0 1.0 1.0
+fwet: 1.0 1.0 1.0 1.0 1.0 # L181 values
+#fwet: 0.8 0.8 0.8 0.8 0.8 # L072 values
 
 # Rainout efficiency per bin for wet_removal_scheme == ufs
 fwet_ice: 0.8 0.8 0.8 1.0 1.0
@@ -73,7 +71,7 @@ maringFlag: .true.
 
 nbins: 5
 
-pressure_lid_in_hPa: 40.0
+pressure_lid_in_hPa: 10.0
 
 # FENGSHA settings
 alpha: 0.16
