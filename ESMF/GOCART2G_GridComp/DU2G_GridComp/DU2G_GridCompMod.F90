@@ -66,6 +66,8 @@ module DU2G_GridCompMod
        real                   :: Ch_DU_res(NHRES) ! resolutions used for Ch_DU
        real                   :: Ch_DU          ! dust emission tuning coefficient [kg s2 m-5].
        logical                :: maringFlag=.false.  ! maring settling velocity correction
+       real, allocatable      :: fclay(:)       ! dkim6, mineralogy fclay, (benchmark rlow)
+       real, allocatable      :: fsilt(:)       ! dkim6, mineralogy fsilt
        integer                :: day_save = -1
        character(len=:), allocatable :: emission_scheme     ! emission scheme selector
        integer       :: clayFlag       ! clay and silt term in K14
@@ -156,6 +158,11 @@ contains
 
     ! process generic config items
     call self%GA_Environment%load_from_config(cfg, universal_cfg, __RC__)
+
+    ! dkim6, fclay, fsilt     
+    allocate(self%fclay(self%nbins), self%fsilt(self%nbins), __STAT__)
+    call ESMF_ConfigGetAttribute (cfg, self%fclay,      label='fclay:', __RC__)
+    call ESMF_ConfigGetAttribute (cfg, self%fsilt,      label='fsilt:', __RC__)
 
     allocate(self%sfrac(self%nbins), self%rlow(self%nbins), self%rup(self%nbins), __STAT__)
     ! process DU-specific items
@@ -791,6 +798,20 @@ contains
     type(ThreadWorkspace), pointer :: workspace
     integer :: thread, jstart, jend
 
+    !dkim6
+    integer :: k       ! local variable
+    real, dimension(:,:), allocatable   :: du_claysilt 
+    real, dimension(:,:), allocatable   :: sumclay
+    real, dimension(:,:), allocatable   :: sumsilt
+    real, dimension(:,:), allocatable   :: sumclay_tmp
+    real, dimension(:,:), allocatable   :: sumsilt_tmp
+    !real, dimension(:,:), allocatable   :: mineralClay  !comment out when defined in
+    !real, dimension(:,:), allocatable   :: mineralSilt  !    "DU2G_StateSpecs.rc"
+    real, dimension(:,:), allocatable   :: mineralEMIT
+    real, dimension(:,:), allocatable   :: mineralEMITclay
+    real, dimension(:,:), allocatable   :: mineralEMITsilt
+    real, dimension(:,:,:), allocatable :: mfrac 
+
 #include "DU2G_DeclarePointer___.h"
 
    __Iam__('Run1')
@@ -848,6 +869,30 @@ contains
     allocate(emissions_surface(i2,j2,self%nbins), __STAT__)
     emissions_surface = 0.0
 
+    !dkim6
+    allocate(du_claysilt(i2,j2), __STAT__)
+    du_claysilt = 0.0
+    allocate(sumclay(i2,j2), __STAT__)
+    sumclay = 0.0
+    allocate(sumsilt(i2,j2), __STAT__)
+    sumsilt = 0.0
+    allocate(sumclay_tmp(i2,j2), __STAT__)
+    sumclay_tmp = 0.0
+    allocate(sumsilt_tmp(i2,j2), __STAT__)
+    sumsilt_tmp = 0.0
+    !allocate(mineralClay(i2,j2), __STAT__)   !comment out when defined in
+    !mineralClay = 0.0                        !    "DU2G_StateSpecs.rc"
+    !allocate(mineralSilt(i2,j2), __STAT__)
+    !mineralSilt = 0.0
+    !allocate(mineralEMIT(i2,j2), __STAT__)
+    !mineralEMIT = 0.0
+    allocate(mineralEMITclay(i2,j2), __STAT__)
+    mineralEMITclay = 0.0
+    allocate(mineralEMITsilt(i2,j2), __STAT__)
+    mineralEMITsilt = 0.0
+    allocate(mfrac(i2,j2,self%nbins), __STAT__)
+    mfrac = 0.0
+
 !   Get surface gridded emissions
 !   -----------------------------
     select case (self%emission_scheme)
@@ -898,6 +943,160 @@ contains
        call DustEmissionGOCART2G(self%radius*1.e-6, frlake, wet1, lwi, u10m, v10m, &
                                  self%Ch_DU, du_src, MAPL_GRAV, &
                                  emissions_surface, __RC__)
+
+       !dkim6, reassign mineralogy (J2014NN, n=13)
+       !   1    2    3    4    5    6    7    8    9    10   11   12   13
+       !   calc chlo feld goet gyps hema illi kaol mica quar smec verm othe
+       !if (trim(COMP_NAME) .eq. 'DUhem' ) then
+       !   if(mapl_am_i_root()) print*,'COMP_NAME1 ',trim(COMP_NAME)
+       !   mineralClay = calcClay
+       !   mineralSilt = calcSilt
+       !endif
+
+       !!dkim6, reassign mineralogy (EMIT, n=11)
+       !!   1    2    3    4    5    6    7    8    9    10   11
+       !!   calc chlo dolo goet gyps hema illi kaol mont verm quar+feld
+       !dkim6, reassign mineralogy (EMIT, n=15)
+       !   1    2    3    4    5    6    7    8    9    10   11   12   13   14   15
+       !   calc chlo dolo goet gyps hema illi kaol mont verm feld mica quar smec othe
+       if (trim(COMP_NAME) .eq. 'DUcalc' ) then
+          if(mapl_am_i_root()) print*,'COMP_NAME1 ',trim(COMP_NAME)
+          mineralEMITclay = emitcalcclay
+          mineralEMITsilt = emitcalcsilt
+       else if (trim(COMP_NAME) .eq. 'DUchlo' ) then
+          mineralEMITclay = emitchloclay
+          mineralEMITsilt = emitchlosilt
+       else if (trim(COMP_NAME) .eq. 'DUdolo' ) then
+          mineralEMITclay = emitdoloclay
+          mineralEMITsilt = emitdolosilt
+       else if (trim(COMP_NAME) .eq. 'DUgoet' ) then
+          mineralEMITclay = emitgoetclay
+          mineralEMITsilt = emitgoetsilt
+       else if (trim(COMP_NAME) .eq. 'DUgyps' ) then
+          mineralEMITclay = emitgypsclay
+          mineralEMITsilt = emitgypssilt
+       else if (trim(COMP_NAME) .eq. 'DUhema' ) then
+          mineralEMITclay = emithemaclay
+          mineralEMITsilt = emithemasilt
+       else if (trim(COMP_NAME) .eq. 'DUilli' ) then
+          mineralEMITclay = emitilliclay
+          mineralEMITsilt = emitillisilt
+       else if (trim(COMP_NAME) .eq. 'DUkaol' ) then
+          mineralEMITclay = emitkaolclay
+          mineralEMITsilt = emitkaolsilt
+       else if (trim(COMP_NAME) .eq. 'DUmont' ) then
+          mineralEMITclay = emitmontclay
+          mineralEMITsilt = emitmontsilt
+       else if (trim(COMP_NAME) .eq. 'DUverm' ) then
+          mineralEMITclay = emitvermclay
+          mineralEMITsilt = emitvermsilt
+       else if (trim(COMP_NAME) .eq. 'DUfeld' ) then
+          mineralEMITclay = emitfeldclay
+          mineralEMITsilt = emitfeldsilt
+       else if (trim(COMP_NAME) .eq. 'DUmica' ) then
+          mineralEMITclay = emitmicaclay
+          mineralEMITsilt = emitmicasilt
+       else if (trim(COMP_NAME) .eq. 'DUquar' ) then
+          mineralEMITclay = emitquarclay
+          mineralEMITsilt = emitquarsilt
+       else if (trim(COMP_NAME) .eq. 'DUsmec' ) then
+          mineralEMITclay = emitsmecclay
+          mineralEMITsilt = emitsmecsilt
+       else if (trim(COMP_NAME) .eq. 'DUothe' ) then
+          mineralEMITclay = emitotheclay
+          mineralEMITsilt = emitothesilt
+       endif
+
+       !dkim6, re-assign minerals to each bin
+       if (trim(COMP_NAME) .eq. 'DU' ) then
+           !dkim6, make Base and EMIT mineral run have same SRC
+           mineralEMIT = emitsum
+           where (mineralEMIT > 0.) mineralEMIT = 1.
+           do n = 1, self%nbins
+              emissions_surface(:,:,n) = emissions_surface(:,:,n) * mineralEMIT(:,:)
+           enddo
+       else if (trim(COMP_NAME) .ne. 'DU' ) then
+           if(mapl_am_i_root()) print*,'COMP_NAME2 ',trim(COMP_NAME)
+
+           !if (1 .eq. 2) then
+           !  !dkim6, normalize EMIT (whole soil) with clay+silt 
+           !  du_clay(:,:) = max(1.e-20, du_clay(:,:))
+           !  du_silt(:,:) = max(1.e-20, du_silt(:,:))
+           !  du_claysilt(:,:) = max(1.e-20, du_clay(:,:)+du_silt(:,:))
+           !
+           !  !before normalization, about a factor of 2 lower than BASE run (20260112)
+           !  mineralClay = mineralEMIT * du_clay / du_claysilt
+           !  mineralSilt = mineralEMIT * du_silt / du_claysilt
+           ! 
+           !  !sumclay: sum of minerals in clay size. sumclay = 1 (J2014). Same for sumsilt
+           !  sumclay(:,:) = 1.
+           !  sumsilt(:,:) = 1.
+           !  !normalized mineralClay with sumclay_tmp
+           !  sumclay_tmp = sumclay * du_clay / du_claysilt
+           !  sumsilt_tmp = sumsilt * du_silt / du_claysilt
+           !  mineralClay = mineralClay / sumclay_tmp
+           !  mineralSilt = mineralSilt / sumsilt_tmp
+           !endif
+
+           !dkmi6, assign clay and silt to bins (it uses soil_texture and BFT...)
+           do n = 1, self%nbins
+              !mfrac(:,:,n) = self%fclay(n)*mineralClay(:,:)+self%fsilt(n)*mineralSilt(:,:)
+              !emissions_surface(:,:,n) = emissions_surface(:,:,n) * mfrac(:,:,n)
+
+              !emissions_surface(:,:,n) = emissions_surface(:,:,n) / 15.
+
+              !emissions_surface(:,:,n) = emissions_surface(:,:,n) * mineralEMIT(:,:)
+
+              ! dkim6, test10, input is separated for clay and silt
+              mfrac(:,:,n) = self%fclay(n)*mineralEMITclay(:,:)+self%fsilt(n)*mineralEMITsilt(:,:)
+              emissions_surface(:,:,n) = emissions_surface(:,:,n) * mfrac(:,:,n)
+           enddo
+       endif
+
+       !dkim6, output ducmassbin1 ... ducmassbin5, following colmass25 (kg/m2)
+       if (associated(ducmassbin1)) then
+           ducmassbin1(:,:) = 0.
+           do k = self%klid, self%km
+               ducmassbin1(:,:) = ducmassbin1(:,:) + DU(:,:,k,1)*delp(:,:,k)/MAPL_GRAV
+           end do
+       endif
+       if (associated(ducmassbin2)) then
+           ducmassbin2(:,:) = 0.
+           do k = self%klid, self%km
+               ducmassbin2(:,:) = ducmassbin2(:,:) + DU(:,:,k,2)*delp(:,:,k)/MAPL_GRAV
+           end do
+       endif
+       if (associated(ducmassbin3)) then
+           ducmassbin3(:,:) = 0.
+           do k = self%klid, self%km
+               ducmassbin3(:,:) = ducmassbin3(:,:) + DU(:,:,k,3)*delp(:,:,k)/MAPL_GRAV
+           end do
+       endif
+       if (associated(ducmassbin4)) then
+           ducmassbin4(:,:) = 0.
+           do k = self%klid, self%km
+               ducmassbin4(:,:) = ducmassbin4(:,:) + DU(:,:,k,4)*delp(:,:,k)/MAPL_GRAV
+           end do
+       endif
+       if (associated(ducmassbin5)) then
+           ducmassbin5(:,:) = 0.
+           do k = self%klid, self%km
+               ducmassbin5(:,:) = ducmassbin5(:,:) + DU(:,:,k,5)*delp(:,:,k)/MAPL_GRAV
+           end do
+       endif
+
+       !dkim6, output dusmassbin1 ... dusmassbin5, following sfcmass25 (kg/m3)
+       if (associated(dusmassbin1)) &
+                      dusmassbin1(:,:) = DU(:,:,self%km,1)*airdens(:,:,self%km)
+       if (associated(dusmassbin2)) &
+                      dusmassbin2(:,:) = DU(:,:,self%km,2)*airdens(:,:,self%km)
+       if (associated(dusmassbin3)) &
+                      dusmassbin3(:,:) = DU(:,:,self%km,3)*airdens(:,:,self%km)
+       if (associated(dusmassbin4)) &
+                      dusmassbin4(:,:) = DU(:,:,self%km,4)*airdens(:,:,self%km)
+       if (associated(dusmassbin5)) &
+                      dusmassbin5(:,:) = DU(:,:,self%km,5)*airdens(:,:,self%km)
+
     case default
        _ASSERT_RC(.false.,'missing dust emission scheme. Allowed: ginoux, fengsha, k14',ESMF_RC_NOT_IMPL)
     end select
