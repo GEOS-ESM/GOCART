@@ -78,10 +78,6 @@ module DU2G_GridCompMod
        logical                :: doing_point_emissions = .false.
        character(len=255)     :: point_emissions_srcfilen   ! filename for pointwise emissions
        type(ThreadWorkspace), allocatable :: workspaces(:)
-
-!      Emission inputs (should be filled with IMPORT pointer name or /dev/null)
-       character(len=ESMF_MAXSTR) :: str_du_src
-
    end type DU2G_GridComp
 
    type wrap_
@@ -195,11 +191,6 @@ contains
        self%doing_point_emissions = .true.  ! we are good to go
     end if
 
-!   Get the emissions pointer labels
-    call ESMF_ConfigGetAttribute (cfg, self%str_du_src, &
-                                  label='du_src:', default='/dev/null', __RC__)
-
-    
 !   read scheme-specific parameters
 !   --------------------------------
     select case (self%emission_scheme)
@@ -804,10 +795,6 @@ contains
     real, dimension(:,:), allocatable   :: R_
     real, dimension(:,:), allocatable   :: H_w_
     real, dimension(:,:), allocatable   :: f_erod_
-
-!   Arrays for local copy of source functions
-    real, dimension(:,:), allocatable   :: du_src_
-
     type(ThreadWorkspace), pointer :: workspace
     integer :: thread, jstart, jend
 
@@ -862,15 +849,11 @@ contains
 
     associate (scheme => self%emission_scheme)
 #include "DU2G_GetPointer___.h"
-
-!   Get du_src and set to 0 where undefined
-!   ---------------------------------------
-    if (scheme == 'ginoux' .OR. scheme == 'k14') then
-     call fill_emis2d(comp_name,'DU_SRC ',import, self%str_du_src, du_src_, lwi)
-     where (1.01*du_src_ > MAPL_UNDEF) du_src_ = 0.
-    endif
-
     end associate
+
+!   Set du_src to 0 where undefined
+!   --------------------------------
+    where (1.01*du_src > MAPL_UNDEF) du_src = 0.
 
 !   Get dimensions
 !   ---------------
@@ -928,7 +911,7 @@ contains
        call DustEmissionK14( self%km, tsoil1, wcsf, rhos,        &
                              du_z0, z_, u10n, v10n, ustar,    &
                              frland, asnow,               &
-                             du_src_,                       &
+                             du_src,                       &
                              du_sand, du_silt, du_clay,             &
                              du_texture, du_veg, du_gvf,     &
                              self%f_swc, self%f_scl, self%uts_gamma, &
@@ -958,7 +941,7 @@ contains
     case ('ginoux')
 
        call DustEmissionGOCART2G(self%radius*1.e-6, frlake, wet1, lwi, u10m, v10m, &
-                                 self%Ch_DU, du_src_, MAPL_GRAV, &
+                                 self%Ch_DU, du_src, MAPL_GRAV, &
                                  emissions_surface, __RC__)
 
        !dkim6, reassign mineralogy (J2014NN, n=13)
@@ -1331,7 +1314,7 @@ contains
                             self%wavelengths_vertint*1.0e-9, DU, MAPL_GRAV, t, airdens, &
                             rh2, u, v, delp, ple,tropp, &
                             DUSMASS, DUCMASS, DUMASS, DUEXTTAU, DUSTEXTTAU, DUSCATAU,DUSTSCATAU, &
-                            DUSMASS25, DUCMASS25, DUMASS25, DUEXTT25, DUSCAT25, &
+                            DUSMASS25, DUCMASS25, DUMASS25, DUMASSFM, DUEXTT25, DUSCAT25, &
                             DUFLUXU, DUFLUXV, DUCONC, DUEXTCOEF, DUSCACOEF, &
                             DUBCKCOEF,DUEXTTFM, DUSCATFM, DUANGSTR, DUAERIDX, NO3nFlag=.false., __RC__ )
 
