@@ -959,53 +959,53 @@ contains
        !dkim6, reassign mineralogy (EMIT, n=15)
        !   1    2    3    4    5    6    7    8    9    10   11   12   13   14   15
        !   calc chlo dolo goet gyps hema illi kaol mont verm feld mica quar smec othe
-       if (trim(COMP_NAME) .eq. 'DUcalc' ) then
-          if(mapl_am_i_root()) print*,'COMP_NAME1 ',trim(COMP_NAME)
-          mineralEMITclay = emitcalcclay
-          mineralEMITsilt = emitcalcsilt
-       else if (trim(COMP_NAME) .eq. 'DUchlo' ) then
-          mineralEMITclay = emitchloclay
-          mineralEMITsilt = emitchlosilt
-       else if (trim(COMP_NAME) .eq. 'DUdolo' ) then
-          mineralEMITclay = emitdoloclay
-          mineralEMITsilt = emitdolosilt
-       else if (trim(COMP_NAME) .eq. 'DUgoet' ) then
-          mineralEMITclay = emitgoetclay
-          mineralEMITsilt = emitgoetsilt
-       else if (trim(COMP_NAME) .eq. 'DUgyps' ) then
-          mineralEMITclay = emitgypsclay
-          mineralEMITsilt = emitgypssilt
-       else if (trim(COMP_NAME) .eq. 'DUhema' ) then
-          mineralEMITclay = emithemaclay
-          mineralEMITsilt = emithemasilt
-       else if (trim(COMP_NAME) .eq. 'DUilli' ) then
-          mineralEMITclay = emitilliclay
-          mineralEMITsilt = emitillisilt
-       else if (trim(COMP_NAME) .eq. 'DUkaol' ) then
-          mineralEMITclay = emitkaolclay
-          mineralEMITsilt = emitkaolsilt
-       else if (trim(COMP_NAME) .eq. 'DUmont' ) then
-          mineralEMITclay = emitmontclay
-          mineralEMITsilt = emitmontsilt
-       else if (trim(COMP_NAME) .eq. 'DUverm' ) then
-          mineralEMITclay = emitvermclay
-          mineralEMITsilt = emitvermsilt
-       else if (trim(COMP_NAME) .eq. 'DUfeld' ) then
-          mineralEMITclay = emitfeldclay
-          mineralEMITsilt = emitfeldsilt
-       else if (trim(COMP_NAME) .eq. 'DUmica' ) then
-          mineralEMITclay = emitmicaclay
-          mineralEMITsilt = emitmicasilt
-       else if (trim(COMP_NAME) .eq. 'DUquar' ) then
-          mineralEMITclay = emitquarclay
-          mineralEMITsilt = emitquarsilt
-       else if (trim(COMP_NAME) .eq. 'DUsmec' ) then
-          mineralEMITclay = emitsmecclay
-          mineralEMITsilt = emitsmecsilt
-       else if (trim(COMP_NAME) .eq. 'DUothe' ) then
-          mineralEMITclay = emitotheclay
-          mineralEMITsilt = emitothesilt
-       endif
+       select case (COMP_NAME)
+          case('DUcalc')
+            mineralEMITclay = emitcalcclay
+            mineralEMITsilt = emitcalcsilt
+          case('DUchlo')
+            mineralEMITclay = emitchloclay
+            mineralEMITsilt = emitchlosilt
+          case('DUdolo')
+            mineralEMITclay = emitdoloclay
+            mineralEMITsilt = emitdolosilt
+          case('DUgoet')
+            mineralEMITclay = emitgoetclay
+            mineralEMITsilt = emitgoetsilt
+          case('DUgyps')
+            mineralEMITclay = emitgypsclay
+            mineralEMITsilt = emitgypssilt
+          case('DUhema')
+            mineralEMITclay = emithemaclay
+            mineralEMITsilt = emithemasilt
+          case('DUilli')
+            mineralEMITclay = emitilliclay
+            mineralEMITsilt = emitillisilt
+          case('DUkaol')
+            mineralEMITclay = emitkaolclay
+            mineralEMITsilt = emitkaolsilt
+          case('DUmont')
+            mineralEMITclay = emitmontclay
+            mineralEMITsilt = emitmontsilt
+          case('DUverm')
+            mineralEMITclay = emitvermclay
+            mineralEMITsilt = emitvermsilt
+          case('DUfeld')
+            mineralEMITclay = emitfeldclay
+            mineralEMITsilt = emitfeldsilt
+          case('DUmica')
+            mineralEMITclay = emitmicaclay
+            mineralEMITsilt = emitmicasilt
+          case('DUquar')
+            mineralEMITclay = emitquarclay
+            mineralEMITsilt = emitquarsilt
+          case('DUsmec')
+            mineralEMITclay = emitsmecclay
+            mineralEMITsilt = emitsmecsilt
+          case('DUothe')
+            mineralEMITclay = emitotheclay
+            mineralEMITsilt = emitothesilt
+       end select
 
        !dkim6, re-assign minerals to each bin
        if (trim(COMP_NAME) .eq. 'DU' ) then
