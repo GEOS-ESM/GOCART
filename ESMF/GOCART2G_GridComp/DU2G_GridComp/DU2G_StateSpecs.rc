@@ -8,12 +8,58 @@ category: IMPORT
      NAME   | UNITS    | DIMS | VLOC | RESTART | COND                                     | LONG NAME
 #-------------------------------------------------------------------------------------------------------
  DU_SRC     | 1        | xy   | N    | SKIP    | scheme == 'ginoux' .OR. scheme == 'k14'  | erod - dust emissions
+ DU_SRCcalc | 1        | xy   | N    | SKIP    | scheme == 'ginoux' .OR. scheme == 'k14'  | erod - dust emissions
+ DU_SRCchlo | 1        | xy   | N    | SKIP    | scheme == 'ginoux' .OR. scheme == 'k14'  | erod - dust emissions
+ DU_SRCdolo | 1        | xy   | N    | SKIP    | scheme == 'ginoux' .OR. scheme == 'k14'  | erod - dust emissions
+ DU_SRCgoet | 1        | xy   | N    | SKIP    | scheme == 'ginoux' .OR. scheme == 'k14'  | erod - dust emissions
+ DU_SRCgyps | 1        | xy   | N    | SKIP    | scheme == 'ginoux' .OR. scheme == 'k14'  | erod - dust emissions
+ DU_SRChema | 1        | xy   | N    | SKIP    | scheme == 'ginoux' .OR. scheme == 'k14'  | erod - dust emissions
+ DU_SRCilli | 1        | xy   | N    | SKIP    | scheme == 'ginoux' .OR. scheme == 'k14'  | erod - dust emissions
+ DU_SRCkaol | 1        | xy   | N    | SKIP    | scheme == 'ginoux' .OR. scheme == 'k14'  | erod - dust emissions
+ DU_SRCmont | 1        | xy   | N    | SKIP    | scheme == 'ginoux' .OR. scheme == 'k14'  | erod - dust emissions
+ DU_SRCverm | 1        | xy   | N    | SKIP    | scheme == 'ginoux' .OR. scheme == 'k14'  | erod - dust emissions
+ DU_SRCfeld | 1        | xy   | N    | SKIP    | scheme == 'ginoux' .OR. scheme == 'k14'  | erod - dust emissions
+ DU_SRCmica | 1        | xy   | N    | SKIP    | scheme == 'ginoux' .OR. scheme == 'k14'  | erod - dust emissions
+ DU_SRCquar | 1        | xy   | N    | SKIP    | scheme == 'ginoux' .OR. scheme == 'k14'  | erod - dust emissions
+ DU_SRCsmec | 1        | xy   | N    | SKIP    | scheme == 'ginoux' .OR. scheme == 'k14'  | erod - dust emissions
+ DU_SRCothe | 1        | xy   | N    | SKIP    | scheme == 'ginoux' .OR. scheme == 'k14'  | erod - dust emissions
+ emitcalcclay   | 1        | xy   | N    | SKIP    | scheme == 'ginoux' .OR. scheme == 'k14'  | emit mineralogy
+ emitchloclay   | 1        | xy   | N    | SKIP    | scheme == 'ginoux' .OR. scheme == 'k14'  | emit mineralogy
+ emitdoloclay   | 1        | xy   | N    | SKIP    | scheme == 'ginoux' .OR. scheme == 'k14'  | emit mineralogy
+ emitgoetclay   | 1        | xy   | N    | SKIP    | scheme == 'ginoux' .OR. scheme == 'k14'  | emit mineralogy
+ emitgypsclay   | 1        | xy   | N    | SKIP    | scheme == 'ginoux' .OR. scheme == 'k14'  | emit mineralogy
+ emithemaclay   | 1        | xy   | N    | SKIP    | scheme == 'ginoux' .OR. scheme == 'k14'  | emit mineralogy
+ emitilliclay   | 1        | xy   | N    | SKIP    | scheme == 'ginoux' .OR. scheme == 'k14'  | emit mineralogy
+ emitkaolclay   | 1        | xy   | N    | SKIP    | scheme == 'ginoux' .OR. scheme == 'k14'  | emit mineralogy
+ emitmontclay   | 1        | xy   | N    | SKIP    | scheme == 'ginoux' .OR. scheme == 'k14'  | emit mineralogy
+ emitvermclay   | 1        | xy   | N    | SKIP    | scheme == 'ginoux' .OR. scheme == 'k14'  | emit mineralogy
+ emitfeldclay   | 1        | xy   | N    | SKIP    | scheme == 'ginoux' .OR. scheme == 'k14'  | emit mineralogy
+ emitmicaclay   | 1        | xy   | N    | SKIP    | scheme == 'ginoux' .OR. scheme == 'k14'  | emit mineralogy
+ emitquarclay   | 1        | xy   | N    | SKIP    | scheme == 'ginoux' .OR. scheme == 'k14'  | emit mineralogy
+ emitsmecclay   | 1        | xy   | N    | SKIP    | scheme == 'ginoux' .OR. scheme == 'k14'  | emit mineralogy
+ emitotheclay   | 1        | xy   | N    | SKIP    | scheme == 'ginoux' .OR. scheme == 'k14'  | emit mineralogy
+ emitcalcsilt   | 1        | xy   | N    | SKIP    | scheme == 'ginoux' .OR. scheme == 'k14'  | emit mineralogy
+ emitchlosilt   | 1        | xy   | N    | SKIP    | scheme == 'ginoux' .OR. scheme == 'k14'  | emit mineralogy
+ emitdolosilt   | 1        | xy   | N    | SKIP    | scheme == 'ginoux' .OR. scheme == 'k14'  | emit mineralogy
+ emitgoetsilt   | 1        | xy   | N    | SKIP    | scheme == 'ginoux' .OR. scheme == 'k14'  | emit mineralogy
+ emitgypssilt   | 1        | xy   | N    | SKIP    | scheme == 'ginoux' .OR. scheme == 'k14'  | emit mineralogy
+ emithemasilt   | 1        | xy   | N    | SKIP    | scheme == 'ginoux' .OR. scheme == 'k14'  | emit mineralogy
+ emitillisilt   | 1        | xy   | N    | SKIP    | scheme == 'ginoux' .OR. scheme == 'k14'  | emit mineralogy
+ emitkaolsilt   | 1        | xy   | N    | SKIP    | scheme == 'ginoux' .OR. scheme == 'k14'  | emit mineralogy
+ emitmontsilt   | 1        | xy   | N    | SKIP    | scheme == 'ginoux' .OR. scheme == 'k14'  | emit mineralogy
+ emitvermsilt   | 1        | xy   | N    | SKIP    | scheme == 'ginoux' .OR. scheme == 'k14'  | emit mineralogy
+ emitfeldsilt   | 1        | xy   | N    | SKIP    | scheme == 'ginoux' .OR. scheme == 'k14'  | emit mineralogy
+ emitmicasilt   | 1        | xy   | N    | SKIP    | scheme == 'ginoux' .OR. scheme == 'k14'  | emit mineralogy
+ emitquarsilt   | 1        | xy   | N    | SKIP    | scheme == 'ginoux' .OR. scheme == 'k14'  | emit mineralogy
+ emitsmecsilt   | 1        | xy   | N    | SKIP    | scheme == 'ginoux' .OR. scheme == 'k14'  | emit mineralogy
+ emitothesilt   | 1        | xy   | N    | SKIP    | scheme == 'ginoux' .OR. scheme == 'k14'  | emit mineralogy
+ emitsum    | 1        | xy   | N    | SKIP    | scheme == 'ginoux' .OR. scheme == 'k14'  | emit mineralogy
  DU_Z0      | 1        | xy   | N    | SKIP    | scheme == 'k14'                          | aerodynamic_surface_roughness_for_aeolian_processes
  DU_GVF     | 1        | xy   | N    | OPT     | scheme == 'fengsha' .OR. scheme == 'k14' | GVF
  DU_LAI     | 1        | xy   | N    | OPT     | scheme == 'fengsha'                      | LAI
- DU_SAND    | 1        | xy   | N    | SKIP    | scheme == 'fengsha' .OR. scheme == 'k14' | volume_fraction_of_sand_in_soil
- DU_SILT    | 1        | xy   | N    | SKIP    | scheme == 'fengsha' .OR. scheme == 'k14' | volume_fraction_of_silt_in_soil
- DU_CLAY    | 1        | xy   | N    | SKIP    | scheme == 'fengsha' .OR. scheme == 'k14' | volume_fraction_of_clay_in_soil
+ DU_SAND    | 1        | xy   | N    | SKIP    |                                          | volume_fraction_of_sand_in_soil
+ DU_SILT    | 1        | xy   | N    | SKIP    |                                          | volume_fraction_of_silt_in_soil
+ DU_CLAY    | 1        | xy   | N    | SKIP    |                                          | volume_fraction_of_clay_in_soil
  DU_RDRAG   | m-1      | xy   | N    | OPT     | scheme == 'fengsha'                      | drag_partition
  DU_SSM     | 1        | xy   | N    | OPT     | scheme == 'fengsha'                      | sediment_supply_map
  DU_UTHRES  | m s-1    | xy   | N    | OPT     | scheme == 'fengsha'                      | surface_dry_threshold_velocity
@@ -98,7 +144,20 @@ category: EXPORT
  DU_DPC        | 1          | xy   | N    |                                | aeolian_drag_partition_correction
  DU_SMC        | 1          | xy   | N    |                                | aeolian_soil_moisture_correction
  DU_EROD       | 1          | xy   | N    |                                | aeolian_erodibilitiy
-
+#........................................................................................
+# dkim6, testing mineral fraction in clay, silt (test5)
+ MINERALCLAY   | 1          | xy   | N    |                                | mineral fraction in clay 
+ MINERALSILT   | 1          | xy   | N    |                                | mineral fraction in silt
+ DUCMASSBIN1   | kg m-2     | xy   | N    |                                | Dust Column Mass Density of Bin1
+ DUCMASSBIN2   | kg m-2     | xy   | N    |                                | Dust Column Mass Density of Bin2
+ DUCMASSBIN3   | kg m-2     | xy   | N    |                                | Dust Column Mass Density of Bin3
+ DUCMASSBIN4   | kg m-2     | xy   | N    |                                | Dust Column Mass Density of Bin4
+ DUCMASSBIN5   | kg m-2     | xy   | N    |                                | Dust Column Mass Density of Bin5
+ DUSMASSBIN1   | kg m-3     | xy   | N    |                                | Dust Surface Mass Concentration of Bin1
+ DUSMASSBIN2   | kg m-3     | xy   | N    |                                | Dust Surface Mass Concentration of Bin2
+ DUSMASSBIN3   | kg m-3     | xy   | N    |                                | Dust Surface Mass Concentration of Bin3
+ DUSMASSBIN4   | kg m-3     | xy   | N    |                                | Dust Surface Mass Concentration of Bin4
+ DUSMASSBIN5   | kg m-3     | xy   | N    |                                | Dust Surface Mass Concentration of Bin5
 
 category: INTERNAL
 #--------------------------------------------------------------------------------------------------------------------
